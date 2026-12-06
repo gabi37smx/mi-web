@@ -186,7 +186,7 @@
           algunos ya en marcha y otros aún por montar. Aquí va todo, con su grado de dificultad.
         </p>
         <p class="certs-counter">
-          <strong>2</strong> proyectos terminados · <strong>1</strong> proyecto en curso · <strong>2</strong> proyectos en diseño
+          <strong>2</strong> proyectos terminados · <strong>2</strong> proyectos en curso · <strong>2</strong> proyectos en diseño
         </p>
       </div>
     </section>
@@ -305,6 +305,55 @@
               <div class="case-block">
                 <h3 class="case-block__title">Resultado</h3>
                 <p>Terminado y publicado: versión 1.3.1. Funciona en Linux, Windows y macOS (718 pruebas automáticas que pasan en los tres en cada cambio) y no hay ni una clave en el repositorio ni en su historial. Las acciones se pueden combinar sin tocar código, todas tienen un modo --simular que enseña qué harían sin tocar nada, y la ayuda va en español con ejemplos. Un amigo lo instaló desde cero con su propia cuenta de GitHub siguiendo solo el README, y lo que falló acabó en issues y arreglos. Antes de entregarlo intenté romperlo con más de 30 entradas mal hechas a propósito: ninguna da un error feo, solo mensajes claros. Con check-headers subí el backend de esta web de 0 a 6 cabeceras de seguridad.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Vía al Cielo 3D: el juego en 3D y multijugador (Proyecto 3 del curso) -->
+          <article class="project-card" data-type="individual curso">
+            <div class="project-card__head">
+              <div class="project-card__icon" aria-hidden="true">🏔️</div>
+              <span class="project-card__grade">V6</span>
+            </div>
+            <h2 class="project-card__title">Vía al Cielo 3D · juego multijugador</h2>
+            <div class="project-card__meta">
+              <span class="tag tag--individual">Individual</span>
+              <span class="tag tag--curso">En curso</span>
+            </div>
+            <figure class="project-card__shot">
+              <img src="image/via-al-cielo-3d-paris.webp" alt="Captura de Vía al Cielo 3D: el escalador, con casco amarillo, de pie en una viga de la Torre Eiffel al atardecer; abajo se ven el Sena, el Campo de Marte y el Sacré-Cœur, y junto a la torre vuela un gallo rojo." width="1200" height="675" loading="lazy" decoding="async" />
+              <figcaption>Trepando la Torre Eiffel al atardecer, con París abajo y un gallo al acecho.</figcaption>
+            </figure>
+            <p class="project-card__desc">
+              La versión en 3D del juego de esta web: sales del fondo de una cueva, subes una montaña nevada y luego escalas los edificios más famosos del mundo.
+              Se juega solo, en una expedición con historia o en carrera de 2 a 8 jugadores en red, en el ordenador y en el móvil.
+            </p>
+            <ul class="project-card__stack">
+              <li>TypeScript</li>
+              <li>Three.js</li>
+              <li>Vite</li>
+              <li>Supabase · WebRTC</li>
+              <li>Web Audio</li>
+              <li>Vitest · Playwright</li>
+            </ul>
+            <div class="project-card__actions">
+              <a href="https://github.com/gabi37smx/Via_al_Cielo_3D" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Ver código →</a>
+              <button type="button" class="btn btn-ghost btn-sm js-toggle-case" aria-expanded="false" aria-controls="case-via3d">
+                Ver caso completo <span class="js-toggle-icon" aria-hidden="true">→</span>
+              </button>
+            </div>
+            <div class="project-card__case" id="case-via3d" hidden>
+              <div class="case-block">
+                <h3 class="case-block__title">Problema</h3>
+                <p>El Vía al Cielo de esta web es en 2D y se juega solo. Para el Proyecto 3 del curso de Programación con IA tocaba hacer un juego 3D multijugador, y quería que fuera el mismo juego, pero para jugarlo con los compañeros de clase, cada uno desde su ordenador o su móvil.</p>
+              </div>
+              <div class="case-block">
+                <h3 class="case-block__title">Solución</h3>
+                <p>Lo hice desde cero con TypeScript y Three.js, sesión a sesión con un agente de IA y apuntando cada decisión (ya van más de cien). El suelo, los saltos y los choques son lógica propia, sin motor de físicas. Tiene 10 pantallas: la cueva, la grieta y la montaña nevada, y después Valencia, Madrid, París, Londres, Nueva York, Roma y El Cairo, cada una con sus animales, su vista desde arriba y un Portal para pasar a la siguiente. La carrera va por etapas y con puntos: los navegadores se hablan directamente (WebRTC), con Supabase de reserva, y los huecos los rellenan rivales del ordenador. El sonido está hecho con Web Audio y la música es mía.</p>
+              </div>
+              <div class="case-block">
+                <h3 class="case-block__title">Resultado</h3>
+                <p>Versión 1.0.0 publicada en GitHub. Lo probamos en clase con los compañeros y la carrera funciona. Tiene 604 pruebas automáticas de la lógica, pruebas en el navegador (también en un iPhone simulado) y un «lobo probador» que sube solo por todas las pantallas y apunta lo que falla. Se juega con teclado, mando o pantalla táctil, y en castellano, valenciano e inglés. Ahora estoy con la tercera fase: la Expedición, con historia, piezas escondidas en cada ciudad y un lobo compañero que crece contigo.</p>
               </div>
             </div>
           </article>
