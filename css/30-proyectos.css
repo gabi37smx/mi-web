@@ -123,6 +123,19 @@
 .case-figure img { display: block; margin: 0 auto; width: 100%; max-width: 260px; height: auto; }
 .case-figure figcaption { margin-top: 0.6rem; font-size: 0.8rem; line-height: 1.4; color: var(--muted); }
 .tag--idea { background: #ede6d6; color: #1a1a1a; }
+
+/* Captura a la vista en la tarjeta (juegos: la imagen cuenta más que el texto) */
+.project-card__shot { margin: 0; }
+.project-card__shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border: 2px solid var(--text);
+  border-radius: 4px;
+}
+.project-card__shot figcaption { margin-top: .45rem; font-size: .8rem; line-height: 1.4; color: var(--muted); }
 .tag--proximamente { background: var(--surface-2); color: var(--muted); }
 
 [data-theme="dark"] .tag--individual { background: #3a5a7a; color: #f2ede3; }
