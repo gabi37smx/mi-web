@@ -5,8 +5,8 @@ mejoras.py · Aplica las mejoras que pidió el profesor al portfolio.
 Uso (desde la carpeta raíz del repositorio, donde está index.html):
 
     pip install pillow fonttools brotli
-    python mejoras.py            # aplica los cambios
-    python mejoras.py --simular  # solo enseña qué haría, sin tocar nada
+    python herramientas/mejoras.py            # aplica los cambios
+    python herramientas/mejoras.py --simular  # solo enseña qué haría, sin tocar nada
 
 Qué hace (cada paso es independiente y se puede repetir sin problema):
   1. Open Graph + twitter:card en las 6 páginas (usa el <title> y la

@@ -20,7 +20,7 @@ Este repositorio contiene mi portfolio personal, construido desde cero como proy
 - **Despliegue real en producción:** GitHub Pages (frontend) y Render (backend).
 - **Chatbot propio ("Cordada")** que responde por mí y tiene un plan B si la IA falla.
 - **Página de noticias IA** que se actualiza a diario con titulares reales.
-- **Juego "Vía al Cielo"**: plataformas con 17 pantallas (cuevas, grietas y 12 ciudades del mundo).
+- **Juego "Vía al Cielo"**: plataformas con 26 pantallas (cuevas, grietas, aire libre y 21 lugares del mundo) y un modo infinito.
 - **Vídeo demo** de 35 segundos con subtítulos.
 - **4 skins visuales conmutables** (topo, omarchy, minecraft, matrix) y 3 idiomas (ES/VA/EN).
 
@@ -38,7 +38,7 @@ Todo el proceso está versionado con Git a lo largo de **más de 160 commits**, 
 | Proyectos | Casos de proyecto con formato problema → solución → resultado |
 | Certificaciones | 2 títulos oficiales + 5 certificaciones Cisco Networking Academy |
 | Me gusta | Montaña, escalada, tecnología, IA, música + widget del tiempo en directo + zonas de escalada + actividad de GitHub |
-| Juego (página propia) | **"Vía al Cielo"** (17 pantallas, 3 idiomas, récord en localStorage y ranking global) |
+| Juego (página propia) | **"Vía al Cielo"** (26 pantallas + modo infinito, 3 idiomas, récord en localStorage y ranking global) |
 | Presentación | Página a pantalla completa con el QR, para enseñarla en clase |
 | Contacto | Formulario real conectado a backend, panel de administración |
 | Noticias IA | Titulares reales sobre IA de la última semana, vía backend propio (GNews) |
@@ -78,7 +78,8 @@ En la sección "Sobre mí" hay un **vídeo de 35 segundos** (sin sonido) que rec
 Un juego de plataformas vertical con temática de escalada que vive en su propia página, `juego.html`.
 
 **Cómo funciona:**
-- Sube por 17 pantallas distintas: 4 de cueva/grieta, 1 de aire libre y 12 ciudades del mundo (Valencia, Madrid, París, Londres, Nueva York, Roma, El Cairo, Tokio, Río, Sídney, Marrakech y Machu Picchu).
+- Sube por 26 pantallas distintas: 4 de cueva/grieta, 1 de aire libre y 21 lugares del mundo (Valencia, Madrid, París, Londres, Nueva York, Roma, El Cairo, Tokio, Río, Sídney, Marrakech, Machu Picchu, Rusia, Grecia, China, India, México, Canadá, Turquía, la Antártida y Alemania).
+- **Modo infinito**: desde la pantalla 27, cada pantalla sale al azar (sin repetir la anterior) y tiene un mini-jefe, el animal propio de esa zona.
 - Cada pantalla tiene 220 m de altura y fondos ilustrados (1080x1920) que se recorren al subir.
 - Recoge los 3 fragmentos de código para recuperar vida.
 - Animales propios de cada zona (murciélagos, osos, gallos, canguros, llamas...) que te quitan vida si te tocan.
@@ -87,7 +88,7 @@ Un juego de plataformas vertical con temática de escalada que vive en su propia
 - **Joystick táctil** (móvil): mantienes el dedo y deslizas a izquierda o derecha sin levantarlo. Usa Pointer Events con `setPointerCapture`, así que funciona igual en Android e iOS, y permite mover y saltar a la vez (multitáctil).
 - **Pantalla completa también en iPhone**: Safari de iPhone no admite la Fullscreen API en elementos, así que se simula con `position: fixed` (clase `pseudo-fs`). En Android y escritorio se usa la pantalla completa real.
 - **Botones ☰ (menú) y ✕ (salir)** anclados a las esquinas del canvas con `ResizeObserver`, para que no tapen el marcador ni la barra de vida.
-- **Rendimiento**: el bucle del juego solo corre cuando la sección entra en pantalla (`IntersectionObserver`) y los 12 fondos (~3 MB) no se piden al cargar la página, sino cuando el juego está a 600 px de verse o al primer toque.
+- **Rendimiento**: el bucle del juego solo corre cuando la sección entra en pantalla (`IntersectionObserver`) y los 21 fondos (~3 MB) no se piden al cargar la página, sino cuando el juego está a 600 px de verse o al primer toque.
 
 **Fichero único**: `juego-escalada.js`. Sin librerías; la red solo se usa para enviar y leer el ranking.
 
@@ -155,7 +156,7 @@ Un ADR (Architecture Decision Record) es un documento breve que explica por qué
 **ADR 6 · Una sola imagen vertical por ciudad en el juego.**
 - *Situación.* El motor del juego necesitaba fondos de ciudad que se recorrieran al subir.
 - *Decisión.* Usar una única imagen vertical (1080x1920) recorrida de abajo a arriba, en lugar de dos imágenes con crossfade.
-- *Consecuencia.* Menos peso (la mitad de peticiones por ciudad), menos código y menos fallos visuales. Las 12 imágenes se piden en diferido: no al cargar la página, sino cuando el juego está a 600 px de entrar en pantalla (o al primer toque). Así no compiten con el CSS ni las fuentes en la carga inicial. Coste: si el visitante llega muy rápido al juego, los fondos pueden tardar un instante en aparecer (mientras tanto el juego usa solo el color de fondo).
+- *Consecuencia.* Menos peso (la mitad de peticiones por ciudad), menos código y menos fallos visuales. Las 21 imágenes se piden en diferido: no al cargar la página, sino cuando el juego está a 600 px de entrar en pantalla (o al primer toque). Así no compiten con el CSS ni las fuentes en la carga inicial. Coste: si el visitante llega muy rápido al juego, los fondos pueden tardar un instante en aparecer (mientras tanto el juego usa solo el color de fondo).
 
 **ADR 7 · El bucle del juego solo corre cuando es visible.**
 - *Situación.* El `requestAnimationFrame` del juego consumía CPU incluso cuando el usuario estaba leyendo otras secciones.
@@ -186,8 +187,8 @@ Un ADR (Architecture Decision Record) es un documento breve que explica por qué
 
 **ADR 12 · Ranking global permanente en un backend propio y separado.**
 - *Situación.* El récord personal vive en `localStorage`: no se puede comparar con otros jugadores y se pierde si se borran los datos del navegador. Quería un ranking compartido que no se perdiera.
-- *Decisión.* Crear un backend para el juego en un repositorio aparte (`via_al_cielo`), desplegado en Render y con las puntuaciones guardadas en MongoDB. Como el plan gratuito de Render duerme el servicio tras 15 minutos sin uso, un cron externo lo despierta cada 5 minutos.
-- *Consecuencia.* El ranking es permanente, compartido y sobrevive a reinicios, y el primer jugador del día no espera al arranque en frío. Coste: un repositorio y un servicio más que mantener, y depender de un cron externo gratuito; si el cron falla, vuelve el arranque en frío.
+- *Decisión.* Crear un backend para el juego en un repositorio aparte (`via_al_cielo`), desplegado en Render y con las puntuaciones guardadas en MongoDB. Como el plan gratuito de Render duerme el servicio tras 15 minutos sin uso, el juego pide un token al servidor (con reintentos) en cuanto empieza la partida: así el servidor despierta mientras se juega y está listo al llegar al final.
+- *Consecuencia.* El ranking es permanente, compartido y sobrevive a reinicios. Coste: un repositorio y un servicio más que mantener, y el arranque en frío (13 s en la última prueba, el 16 de diciembre) si nadie ha jugado en un rato. Al principio un cron externo lo despertaba cada 5 minutos, pero desde el 24 de noviembre está apagado: el plan gratuito de Render da 750 horas al mes para toda la cuenta y las comparte con Faktovoz.
 
 **ADR 13 · Plantillas que se aplican antes de publicar, no en el navegador.**
 - *Situación.* La cabecera, el menú, la barra de escalada, el pie y el `<head>` (metadatos, Open Graph, fuentes y los 17 CSS) estaban copiados a mano en las 6 páginas. Con el tiempo dejaron de coincidir: el botón del menú móvil apuntaba a `aria-controls="nav-list"` pero ese `id` solo existía en la portada y en Presentación, solo 3 páginas tenían `canonical`, cada página pedía las fuentes de una forma y la portada era la única sin `og:site_name` ni `twitter:image`.
@@ -223,7 +224,7 @@ Después de entregar el proyecto se hizo una revisión con puntos de mejora. Qu�
 Tras los cambios se probaron las 4 skins, el cambio de idioma, el sonido, el juego, el chatbot y las APIs, sin errores en la consola.
 
 **Pendiente o mejorable:**
-- Cargar cada skin solo cuando se use, para reducir los 187 KB de CSS (sigue pendiente: ver la sección de Lighthouse).
+- Cargar cada skin solo cuando se use, para reducir los 187 KB de CSS. Sigue pendiente: con gzip son unos 28 KB y Lighthouse ya no lo marca como problema (rendimiento 97-98 en producción).
 - ~~Aviso de Chrome *"Lazy-loaded images should have explicit dimensions"* en 2 imágenes de `index.html`~~ (resuelto: todas las imágenes diferidas tienen `width` y `height`, comprobado el 15 dic).
 
 ---
@@ -300,7 +301,7 @@ El 16 de diciembre, con el iPhone 16 Pro: First Contentful Paint 1,2 s, Largest 
 mi-web/
 ├── index.html · proyectos.html · contacto.html · presentacion.html · noticias.html · juego.html
 ├── plantillas/             ← Partes comunes (cabeza, barra, cabecera, pie, scripts) + paginas.json (ADR 13)
-├── herramientas/           ← plantillas.mjs (monta las páginas), comprobar-enlaces.mjs (ADR 15) y og-portada.html
+├── herramientas/           ← plantillas.mjs (monta las páginas), comprobar-enlaces.mjs (ADR 15), og-portada.html y mejoras.py (script de las mejoras de octubre)
 ├── .github/workflows/      ← CI: comprueba plantillas y enlaces en cada push y PR
 ├── css/                    ← Estilos en 17 ficheros (00-base … 81-carrusel); el número es el orden de carga
 ├── juego-escalada.css      ← Estilos del juego
@@ -319,7 +320,7 @@ mi-web/
 ├── media/                  ← Vídeo demo, póster y subtítulos
 ├── image/                  ← Fotos (WebP), QR, imagen para redes (og-portada.png) y fondos del juego
 ├── fonts/                  ← Inter, Space Grotesk y JetBrains Mono (woff2) + Monocraft para la skin Minecraft; licencias en LICENCIAS.md
-├── docs/                   ← Capturas de Lighthouse
+├── docs/                   ← Capturas de Lighthouse e informe de auditoría de seguridad
 ├── .nojekyll · .gitignore
 └── README.md
 ```
@@ -393,9 +394,11 @@ No hace falta instalar nada: solo Node. Si se olvida el paso 3, la GitHub Action
 | v36.14 | Pantalla completa simulada en iPhone |
 | v36.15 | Botones ☰ y ✕ dentro del canvas, sin tapar el marcador |
 | v36.16 | Lighthouse: fondos del juego en diferido y fuentes sin bloquear |
+| 20-25 oct | Juego en su propia página (`juego.html`), 9 lugares más hasta 26 pantallas, mini-jefes en el modo infinito y ranking en MongoDB |
 | v37 | Mejoras tras la revisión: Open Graph en las 6 páginas, fuentes woff2, CSS dividido en `css/`, chatbot restaurado y ranking global permanente |
 | v38 | Proyectos al día: mochila, Faktovoz y Vía al Cielo 3D, con su caso completo (PR #13-#17) |
 | v39 | Corrección de la entrega: plantillas comunes, CI con comprobador de enlaces, CLS y contraste corregidos, imagen Open Graph propia (PR #18) |
+| v40 · **release v3.0** | Lighthouse en producción (PR #19), repaso final de textos y ramas antiguas borradas: solo queda `main` |
 
 ---
 
