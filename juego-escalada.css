@@ -5,6 +5,14 @@
    · Fase 8.3.1: barra de vida más corta + % visible a la derecha
    ============================================================================ */
 
+/* Hueco reservado mientras juego-escalada.js monta el juego: sin él, todo lo que hay debajo
+   bajaba de golpe al aparecer el juego (CLS 0,27 en Lighthouse). El juego mide como mucho
+   100dvh (max-height de .juego-escalada) y lleva 2rem de margen arriba y abajo. */
+#juego-root:empty {
+  min-height: min(100dvh, 60rem);
+  margin-block: 2rem;
+}
+
 /* Contenedor principal */
 .juego-escalada {
   display: flex;
@@ -84,7 +92,7 @@
   gap: .25rem .75rem;
 }
 
-.juego-escalada__info strong { font-weight: 700; }
+.juego-escalada__info strong { font-weight: 700; color: var(--accent); }
 
 /* Pie del HUD (créditos) */
 .juego-escalada__footer {
@@ -94,7 +102,6 @@
   font-family: var(--mono);
   font-size: .7rem;
   color: var(--muted);
-  opacity: .7;
   margin-top: .25rem;
   letter-spacing: .02em;
 }

@@ -9,5 +9,6 @@ Fecha	Archivo	Área
 17-18 oct	2026-10-17-video-y-subtitulos.md	Vídeo demo de 35 s y subtítulos
 18 oct	2026-10-18-seguridad-backend.md	Revisión del backend: fallos de seguridad detectados y corregidos
 18 oct	2026-10-18-pruebas-chatbot.md	Pruebas trampa del chatbot con Gemini
+15 dic	2026-12-15-plantillas-y-rendimiento.md	Corrección de la entrega: plantillas comunes, comprobador de enlaces, contraste y saltos de diseño
 
 La IA es una herramienta: yo decido qué se pide, reviso lo que devuelve, lo pruebo y lo documento.

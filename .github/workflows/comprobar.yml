@@ -1,0 +1,21 @@
+# Comprueba en cada push y pull request que las 6 páginas están al día con las
+# plantillas y que no hay enlaces, recursos, anclajes ni ids rotos.
+name: Comprobar web
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Páginas al día con las plantillas
+        run: node herramientas/plantillas.mjs --comprobar
+      - name: Enlaces y recursos sin romper
+        run: node herramientas/comprobar-enlaces.mjs
