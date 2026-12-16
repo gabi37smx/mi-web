@@ -24,7 +24,7 @@ Este repositorio contiene mi portfolio personal, construido desde cero como proy
 - **Vídeo demo** de 35 segundos con subtítulos.
 - **4 skins visuales conmutables** (topo, omarchy, minecraft, matrix) y 3 idiomas (ES/VA/EN).
 
-Todo el proceso está versionado con Git a lo largo de **más de 120 commits**, con mensajes honestos que cuentan las decisiones tomadas.
+Todo el proceso está versionado con Git a lo largo de **más de 160 commits**, con mensajes honestos que cuentan las decisiones tomadas.
 
 ---
 
@@ -38,7 +38,8 @@ Todo el proceso está versionado con Git a lo largo de **más de 120 commits**, 
 | Proyectos | Casos de proyecto con formato problema → solución → resultado |
 | Certificaciones | 2 títulos oficiales + 5 certificaciones Cisco Networking Academy |
 | Me gusta | Montaña, escalada, tecnología, IA, música + widget del tiempo en directo + zonas de escalada + actividad de GitHub |
-| Juego | **"Vía al Cielo"** (17 pantallas, 3 idiomas, récord en localStorage) |
+| Juego (página propia) | **"Vía al Cielo"** (17 pantallas, 3 idiomas, récord en localStorage y ranking global) |
+| Presentación | Página a pantalla completa con el QR, para enseñarla en clase |
 | Contacto | Formulario real conectado a backend, panel de administración |
 | Noticias IA | Titulares reales sobre IA de la última semana, vía backend propio (GNews) |
 
@@ -74,7 +75,7 @@ En la sección "Sobre mí" hay un **vídeo de 35 segundos** (sin sonido) que rec
 
 ## 🎮 Juego "Vía al Cielo"
 
-Un juego de plataformas vertical con temática de escalada que vive en la sección "Juego" del portfolio.
+Un juego de plataformas vertical con temática de escalada que vive en su propia página, `juego.html`.
 
 **Cómo funciona:**
 - Sube por 17 pantallas distintas: 4 de cueva/grieta, 1 de aire libre y 12 ciudades del mundo (Valencia, Madrid, París, Londres, Nueva York, Roma, El Cairo, Tokio, Río, Sídney, Marrakech y Machu Picchu).
@@ -164,7 +165,7 @@ Un ADR (Architecture Decision Record) es un documento breve que explica por qué
 **ADR 8 · Scripts independientes y autocontenidos (IIFE).**
 - *Situación.* La traducción ES/VA/EN, el cambio de skins y el chatbot se usan en varias páginas.
 - *Decisión.* Cada uno vive en su propio fichero (`language.js`, `skin-picker.js`, `chatbot.js`) envuelto en una IIFE para no contaminar el ámbito global; `chatbot.js` y `skin-picker.js` inyectan su propia interfaz y estilos.
-- *Consecuencia.* Se añaden a una página con una sola etiqueta `<script>` y no interfieren entre sí. Coste: la cabecera y el pie se repiten en cada HTML, porque es una web estática sin plantillas.
+- *Consecuencia.* Se añaden a una página con una sola etiqueta `<script>` y no interfieren entre sí. La cabecera, el menú y el pie, que antes se repetían a mano en cada HTML, salen ahora de plantillas (ADR 13).
 
 ---
 
@@ -188,6 +189,21 @@ Un ADR (Architecture Decision Record) es un documento breve que explica por qué
 - *Decisión.* Crear un backend para el juego en un repositorio aparte (`via_al_cielo`), desplegado en Render y con las puntuaciones guardadas en MongoDB. Como el plan gratuito de Render duerme el servicio tras 15 minutos sin uso, un cron externo lo despierta cada 5 minutos.
 - *Consecuencia.* El ranking es permanente, compartido y sobrevive a reinicios, y el primer jugador del día no espera al arranque en frío. Coste: un repositorio y un servicio más que mantener, y depender de un cron externo gratuito; si el cron falla, vuelve el arranque en frío.
 
+**ADR 13 · Plantillas que se aplican antes de publicar, no en el navegador.**
+- *Situación.* La cabecera, el menú, la barra de escalada, el pie y el `<head>` (metadatos, Open Graph, fuentes y los 17 CSS) estaban copiados a mano en las 6 páginas. Con el tiempo dejaron de coincidir: el botón del menú móvil apuntaba a `aria-controls="nav-list"` pero ese `id` solo existía en la portada y en Presentación, solo 3 páginas tenían `canonical`, cada página pedía las fuentes de una forma y la portada era la única sin `og:site_name` ni `twitter:image`.
+- *Decisión.* Separar lo común en `plantillas/` (`cabeza.html`, `barra.html`, `cabecera.html`, `pie.html`, `scripts.html`) y los datos de cada página en `plantillas/paginas.json` (título, descripción, Open Graph, scripts propios). El script `herramientas/plantillas.mjs` (Node, sin dependencias) rellena cada bloque entre dos comentarios `<!-- plantilla:… -->` y marca la página actual con `aria-current="page"`. Descarté montar la cabecera con JavaScript en el navegador (un *web component* o `fetch` de un trozo de HTML): la cabecera aparecería tarde, provocaría saltos de diseño y los buscadores y las vistas previas de redes verían la página sin menú.
+- *Consecuencia.* GitHub Pages sigue sirviendo HTML estático, igual de rápido, y un cambio en el menú se hace en un solo sitio. Si una plantilla pide un dato que falta, el script falla en vez de publicar un hueco vacío. Coste: después de tocar `plantillas/` hay que ejecutar `node herramientas/plantillas.mjs`; para que no se olvide, la CI lo comprueba (ADR 15).
+
+**ADR 14 · Que nada se mueva mientras carga (CLS).**
+- *Situación.* Lighthouse medía saltos de diseño de hasta 0,41 en Noticias, 0,27 en el Juego y 0,19 en Contacto: el contenido bajaba al llegar las fuentes web, las noticias del backend y el juego, que monta su HTML con JavaScript. En Contacto, el titular «Cuéntame tu proyecto» ocupaba una línea más con la fuente final que con la provisional.
+- *Decisión.* (1) **Fuentes servidas desde la propia web** (`fonts/`, licencia OFL) en lugar de Google Fonts, y precarga de las dos que se ven al abrir (Space Grotesk e Inter): llegan antes del primer pintado y se ahorran dos conexiones a otros dominios (`fonts.googleapis.com` y `fonts.gstatic.com`). Inter y Space Grotesk son variables (un fichero para todos los pesos) y van partidas en latin / latin-ext con `unicode-range`. (2) Fuentes de reserva ajustadas en `css/00-base.css` por si aun así llegan tarde: caras `@font-face` sobre Arial y Courier New con `size-adjust`, `ascent-override` y `descent-override` medidos con el navegador, para que ocupen casi lo mismo. (3) Hueco reservado para el juego (`#juego-root:empty`) y para las noticias: el aviso «Cargando noticias…» ya viene en el HTML con su altura, y el de error ocupa lo mismo.
+- *Consecuencia.* Probado con un navegador retrasando las fuentes 0, 100, 300 y 2.500 ms: Contacto, Proyectos y Noticias ya no registran ningún salto, y el Juego pasa de 0,27 a menos de 0,01. Coste: las fuentes ya no se actualizan solas desde Google (hay que volver a descargarlas si quiero una versión nueva) y, si cambio de fuente, hay que volver a medir los porcentajes de la reserva.
+
+**ADR 15 · Comprobaciones automáticas en cada push.**
+- *Situación.* Los dos fallos que bajaron la nota de arquitectura (una imagen 404 y metadatos distintos en cada página) son de los que no se ven a simple vista: la web parece funcionar.
+- *Decisión.* `herramientas/comprobar-enlaces.mjs` revisa sin navegador que cada `src`, `href` y `srcset` local existe, que cada anclaje `#id` y cada `aria-controls` apunta a un `id` real y que no hay `id` repetidos. La GitHub Action `.github/workflows/comprobar.yml` lo ejecuta en cada push y pull request, junto con `plantillas.mjs --comprobar`.
+- *Consecuencia.* Si se rompe un enlace o una página se queda sin regenerar, la PR sale en rojo antes de llegar a `main`. Ejecutado sobre la versión anterior, el comprobador encuentra el `aria-controls` roto de 4 páginas.
+
 ---
 
 ## 🔧 Mejoras tras la revisión (27 oct 2026)
@@ -207,25 +223,60 @@ Después de entregar el proyecto se hizo una revisión con puntos de mejora. Qu�
 Tras los cambios se probaron las 4 skins, el cambio de idioma, el sonido, el juego, el chatbot y las APIs, sin errores en la consola.
 
 **Pendiente o mejorable:**
-- Cargar cada skin solo cuando se use, para reducir los 187 KB de CSS.
-- Aviso de Chrome *"Lazy-loaded images should have explicit dimensions"* en 2 imágenes de `index.html`: es un aviso de desplazamiento de diseño, no un error, y Lighthouse no lo penaliza.
+- Cargar cada skin solo cuando se use, para reducir los 187 KB de CSS (sigue pendiente: ver la sección de Lighthouse).
+- ~~Aviso de Chrome *"Lazy-loaded images should have explicit dimensions"* en 2 imágenes de `index.html`~~ (resuelto: todas las imágenes diferidas tienen `width` y `height`, comprobado el 15 dic).
+
+---
+
+## 🧗 Segunda revisión: lo que faltaba para el 10 (15 dic 2026)
+
+La corrección de la entrega (9,60) dejó **Arquitectura** en *Competente* por tres motivos: no había componentes reutilizables ni plantillas, Lighthouse no llegaba a 90 y había metainformación incompleta. Lo de octubre (404, fuentes, CSS, Open Graph) ya estaba hecho; esto es lo que se encontró y se arregló después:
+
+| Problema detectado | Solución |
+| --- | --- |
+| Cabecera, menú, pie y `<head>` copiados a mano en las 6 páginas, ya distintos entre sí | Plantillas en `plantillas/` que monta `herramientas/plantillas.mjs` (ADR 13) |
+| `aria-controls="nav-list"` del menú móvil apuntando a un `id` que no existía en 4 páginas | El menú sale de la plantilla con su `id`; el comprobador de enlaces lo vigila (ADR 15) |
+| `canonical` solo en 3 páginas; la portada sin `og:site_name` ni `twitter:image`; vista previa con una foto vertical en WebP | Metadatos completos en las 6 páginas e imagen propia para redes de 1200×630 en PNG (`image/og-portada.png`, hecha con `herramientas/og-portada.html`) |
+| Fuentes de Google: dos dominios más, y en 4 páginas bloqueaban el primer pintado | Fuentes servidas desde `fonts/` y precargadas (ADR 14) |
+| Saltos de diseño al cargar (CLS hasta 0,41 en Noticias, 0,27 en el Juego y 0,19 en Contacto) | Fuentes de reserva ajustadas y huecos reservados para el juego y las noticias (ADR 14) |
+| Marcador del juego con contraste 1,6:1 (colores pensados para el canvas oscuro) | Usa las variables de color del tema y de la skin |
+| Frase en rojo sobre la franja oscura final con contraste 2,97:1 | Rojo más claro en esa franja: 5,7:1 |
+| QR del pie de 162 KB (2048 px) mostrado a 120 px | Versión de 360 px y 26 KB (`image/qr-web-360.webp`); Presentación sigue usando la grande |
+| La foto pedía siempre la versión grande (`srcset` con el mismo fichero dos veces y un ancho que no era el real) | `srcset` con `gabriel-400.webp` (400w) y `gabriel.webp` (560w) |
+| Campo del chatbot sin `id`/`name` (aviso de Chrome), tapado con un parche solo en la portada | Arreglado en `chatbot.js` y quitado el parche |
 
 ---
 
 ## 📊 Lighthouse
 
-Medido sobre producción (gabi37smx.github.io/mi-web/). Capturas anteriores en la carpeta [`docs/`](docs/).
+### Las 6 páginas (16 dic 2026)
+
+Lighthouse 13.8 desde la línea de órdenes, una página detrás de otra y con el ordenador sin otra carga. Móvil = Moto G Power simulado (4G lenta, CPU ×4); escritorio = `--preset=desktop`. Servido en local con `npx serve`.
+
+| Página | Móvil: rend. / acces. / prácticas / SEO | CLS móvil | LCP móvil | Escritorio: rend. / acces. / prácticas / SEO |
+| --- | --- | --- | --- | --- |
+| Portada | **99** / 100 / 96* / 100 | 0,004 | 1,7 s | **100** / 100 / 96* / 100 |
+| Proyectos | **97** / 100 / 100 / 100 | 0 | 1,8 s | **100** / 100 / 100 / 100 |
+| Contacto | **99** / 100 / 100 / 100 | 0 | 1,7 s | **100** / 100 / 100 / 100 |
+| Noticias | **99** / 100 / 96* / 100 | 0 | 1,7 s | **100** / 100 / 96* / 100 |
+| Juego | **97** / 100 / 100 / 100 | 0,007 | 1,7 s | **100** / 100 / 100 / 100 |
+| Presentación | **92** / 100 / 100 / 66** | 0 | 3,2 s | **100** / 100 / 100 / 66** |
+
+\* Solo en local: el backend rechaza las peticiones que llegan desde `localhost` (CORS) y Noticias busca el servidor de desarrollo en el puerto 3000. Lighthouse lo cuenta como errores de consola.
+\*\* A propósito: la Presentación lleva `noindex` porque es la diapositiva de la defensa, no una página para buscadores.
+
+Antes de esta revisión, Lighthouse medía saltos de diseño (CLS) de hasta 0,41 en Noticias, 0,27 en el Juego y 0,19 en Contacto (ADR 14). Lighthouse simula y sus números cambian entre ejecuciones: el 15 de diciembre, con el ordenador ocupado y sin `content-visibility`, la Portada dio entre 74 y 87 en móvil y el Juego entre 65 y 81.
+
+### Mediciones anteriores (solo portada, en producción)
+
+Capturas en la carpeta [`docs/`](docs/).
 
 | Fecha | Dispositivo simulado en el informe | Rendimiento | Accesibilidad | Prácticas | SEO |
 | --- | --- | --- | --- | --- | --- |
-| 27 oct 2026 | Móvil (iPhone emulado 375×667, ventana de incógnito) | **98** | **97** | **100** | **100** |
+| 27 oct 2026 | Móvil (iPhone emulado 375×667, ventana de incógnito) | 98 | 97 | 100 | 100 |
 | 18 oct 2026 | Móvil (Moto G Power emulado, 4G lenta) | 96 | 97 | 100 | 100 |
 | 18 oct 2026 | Móvil (Samsung Galaxy A55 emulado) | 98 | 97 | 100 | 100 |
 | 18 oct 2026 | Escritorio (Surface Pro 10 emulado) | 97 | 97 | 100 | 100 |
-
-En la última medición, First Contentful Paint 1,6 s y Largest Contentful Paint 2,0 s. En la revisión posterior a la entrega se había medido 88 en rendimiento por las fuentes `.ttf`; con las fuentes en woff2 se mantiene por encima de 95.
-
-*Nota: Lighthouse es una herramienta de simulación y sus resultados pueden variar ligeramente entre ejecuciones (se han registrado picos del 78 al 98 por micro-pausas del sistema). El CLS real es de 0.001, garantizando una experiencia visual perfecta sin saltos.*
 
 **Mejoras aplicadas:**
 - Bucle del juego solo cuando es visible (`IntersectionObserver`).
@@ -233,6 +284,9 @@ En la última medición, First Contentful Paint 1,6 s y Largest Contentful Paint
 - Imágenes en WebP, fuentes sin bloquear el render y valores de contraste literales.
 - Fuentes Monocraft en woff2 recortadas (de 553 KB de `.ttf` en los 2 pesos usados a unos 27 KB).
 - Fondos del juego recomprimidos y sin ficheros 404.
+- Fuentes servidas desde la propia web y precargadas, con fuentes de reserva ajustadas para que el texto no salte (ADR 14).
+- Huecos reservados para el juego y las noticias, y `content-visibility: auto` en las secciones de la portada.
+- QR y foto en el tamaño en que se muestran.
 
 ---
 
@@ -240,7 +294,10 @@ En la última medición, First Contentful Paint 1,6 s y Largest Contentful Paint
 
 ```text
 mi-web/
-├── index.html · proyectos.html · contacto.html · presentacion.html · noticias.html
+├── index.html · proyectos.html · contacto.html · presentacion.html · noticias.html · juego.html
+├── plantillas/             ← Partes comunes (cabeza, barra, cabecera, pie, scripts) + paginas.json (ADR 13)
+├── herramientas/           ← plantillas.mjs (monta las páginas), comprobar-enlaces.mjs (ADR 15) y og-portada.html
+├── .github/workflows/      ← CI: comprueba plantillas y enlaces en cada push y PR
 ├── css/                    ← Estilos en 17 ficheros (00-base … 81-carrusel); el número es el orden de carga
 ├── juego-escalada.css      ← Estilos del juego
 ├── script.js               ← Interacciones generales (tema, cursor, formulario, proyectos)
@@ -256,8 +313,8 @@ mi-web/
 ├── notas.txt               ← Instrucciones del bot, recorrido del dato y 10 pruebas trampa
 ├── prompts/                ← Órdenes clave a la IA, con resultado y commit
 ├── media/                  ← Vídeo demo, póster y subtítulos
-├── image/                  ← Fotos (WebP), QR y fondos del juego
-├── fonts/                  ← Monocraft (Regular y Bold) en woff2, con .ttf de reserva
+├── image/                  ← Fotos (WebP), QR, imagen para redes (og-portada.png) y fondos del juego
+├── fonts/                  ← Inter, Space Grotesk y JetBrains Mono (woff2) + Monocraft para la skin Minecraft; licencias en LICENCIAS.md
 ├── docs/                   ← Capturas de Lighthouse
 ├── .nojekyll · .gitignore
 └── README.md
@@ -265,14 +322,32 @@ mi-web/
 
 ---
 
-🧭 Proceso de trabajo
-Commits: más de 120, con versión y decisión en el mensaje (v:36.15 arreglo botones salir y pantalla completa dentro del juego...).
-Ramas: trabajo grande en rama (feature/skins-infraestructura, fix/mejoras-finales).
-Issues: 8 issues planificados y cerrados (formulario, idiomas, QR, tiempo, terminal, casos, rendimiento y documentación final).
-Pull requests: PR fusionada desde fix/mejoras-finales que cierra el issue #10 (documentación, subtítulos, capturas y registro de prompts).
-Releases: v1 · Web publicada en Pages y v2.0 · Juego "Vía al Cielo" y skins.
-Prompts archivados: carpeta prompts/ (muestra de 6 hitos) y notas.txt (instrucciones y pruebas del chatbot).
-Seguridad: el backend tiene un informe propio en su repositorio (docs/auditoria-seguridad.md).
+## 🧭 Proceso de trabajo
+
+- **Commits:** más de 160, con versión y decisión en el mensaje (*v:36.15 arreglo botones salir y pantalla completa dentro del juego…*).
+- **Ramas:** cada cambio grande en su rama (`feature/skins-infraestructura`, `refactor/juego-pagina-propia`, `fix/mejoras-finales`, `mejora/plantillas-y-rendimiento`…).
+- **Issues:** 8 issues planificados y cerrados (formulario, idiomas, QR, tiempo, terminal, casos, rendimiento y documentación final).
+- **Pull requests:** 10 PR, de la #7 a la #18; desde noviembre todo entra en `main` por PR (tarjetas de proyectos, fotos, limpieza y esta revisión).
+- **CI:** GitHub Action que comprueba plantillas y enlaces en cada push y PR (ADR 15).
+- **Releases:** v1 · Web publicada en Pages y v2.0 · Juego "Vía al Cielo" y skins.
+- **Prompts archivados:** carpeta [`prompts/`](prompts/) (7 hitos, con fecha) y `notas.txt` (instrucciones y pruebas del chatbot).
+- **Seguridad:** el backend tiene un informe propio en su repositorio (`docs/auditoria-seguridad.md`).
+
+---
+
+## ✏️ Cómo se edita una página
+
+1. El contenido propio de cada página (lo que hay dentro de `<main>`) se edita directamente en su HTML.
+2. La cabecera, el menú, la barra de escalada, el pie, los metadatos y los scripts comunes **no se tocan en los HTML**: se cambian en `plantillas/` (y el título, la descripción y el Open Graph de cada página, en `plantillas/paginas.json`).
+3. Después se ejecuta:
+
+```bash
+node herramientas/plantillas.mjs        # vuelve a montar las 6 páginas
+node herramientas/comprobar-enlaces.mjs # comprueba enlaces, recursos, anclajes e ids
+```
+
+No hace falta instalar nada: solo Node. Si se olvida el paso 3, la GitHub Action lo detecta en la PR.
+
 ---
 
 ## 🚀 Cómo se publica
@@ -315,6 +390,8 @@ Seguridad: el backend tiene un informe propio en su repositorio (docs/auditoria-
 | v36.15 | Botones ☰ y ✕ dentro del canvas, sin tapar el marcador |
 | v36.16 | Lighthouse: fondos del juego en diferido y fuentes sin bloquear |
 | v37 | Mejoras tras la revisión: Open Graph en las 6 páginas, fuentes woff2, CSS dividido en `css/`, chatbot restaurado y ranking global permanente |
+| v38 | Proyectos al día: mochila, Faktovoz y Vía al Cielo 3D, con su caso completo (PR #13-#17) |
+| v39 | Corrección de la entrega: plantillas comunes, CI con comprobador de enlaces, CLS y contraste corregidos, imagen Open Graph propia (PR #18) |
 
 ---
 

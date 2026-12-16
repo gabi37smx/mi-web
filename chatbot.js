@@ -502,12 +502,12 @@ alumno de 1º DAM del IES Simarro de Xàtiva (Valencia).
     // Campo de texto y botón de enviar
     const entrada = crear("div", "cordada-entrada");
     const campo = crear("input", "cordada-campo");
+    campo.id = "cordadaCampo";           // id y name: Chrome avisa de los campos de formulario sin ellos
+    campo.name = "pregunta";
     campo.type = "text";
     campo.maxLength = MAX_PREGUNTA;
     campo.autocomplete = "off";
-    campo.setAttribute("data-i18n-placeholder", "placeholder"); // ← ARREGLO: i18n con data-i18n
-    campo.setAttribute("data-i18n-aria-label", "placeholder"); // ← ARREGLO: i18n con data-i18n
-    campo.setAttribute("data-i18n-placeholder", "placeholder");
+    campo.setAttribute("data-i18n-placeholder", "placeholder"); // texto traducido por language.js
     campo.setAttribute("data-i18n-aria-label", "placeholder");
     const enviar = crear("button", "cordada-enviar");
     enviar.type = "button";

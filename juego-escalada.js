@@ -1639,12 +1639,12 @@
   document.addEventListener("portfolio:languagechange", () => { aplicarIdiomaAlJuego(); });
   window.addEventListener("storage", (e) => { if (e.key === "language") aplicarIdiomaAlJuego(); });
 
+  /* Los colores del marcador salen de las variables CSS del tema y de la skin (juego-escalada.css).
+     Antes se copiaban de la paleta del canvas, pensada para fondo oscuro: sobre la tarjeta clara
+     el texto quedaba con contraste 1,6:1 y Lighthouse lo marcaba. Se limpian por si quedara alguno. */
   function aplicarColoresHUD() {
-    const p = paletaActual();
     const info = contenedor.querySelector(".juego-escalada__info");
-    if (info) info.style.color = p.textoSuave;
-    [elAltura, elFrags, elVida, elRecord].forEach((el) => { if (el) el.style.color = p.acento; });
-    if (elFooter) elFooter.style.color = p.textoSuave;
+    [info, elAltura, elFrags, elVida, elRecord, elFooter].forEach((el) => { if (el) el.style.removeProperty("color"); });
   }
   aplicarColoresHUD();
 

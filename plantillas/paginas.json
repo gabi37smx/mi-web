@@ -1,0 +1,60 @@
+{
+  "comun": {
+    "autor": "Gabriel Vidal Badia",
+    "sitio_url": "https://gabi37smx.github.io/mi-web/",
+    "og_imagen": "image/og-portada.png",
+    "og_imagen_alt": "Gabriel Vidal Badia · Desarrollador en formación · 1º DAM. Logo propio sobre una vía de escalada.",
+    "og_tipo": "website",
+    "robots": "index, follow",
+    "meta_extra": "",
+    "nota_pie": "",
+    "scripts_extra": ""
+  },
+  "paginas": {
+    "index.html": {
+      "titulo": "Gabriel Vidal Badia · Desarrollador | 1º DAM · IES Simarro",
+      "descripcion": "Portfolio de Gabriel Vidal Badia, estudiante de 1º DAM en el IES Simarro. Técnico Superior en Sistemas de Telecomunicación, CFGM en Sistemas Microinformáticos y Redes, y certificaciones Cisco en redes y ciberseguridad.",
+      "meta_extra": "  <meta name=\"keywords\" content=\"programador, desarrollador, DAM, IES Simarro, Xàtiva, Valencia, Java, Python, JavaScript, HTML, CSS, Ciberseguridad, Redes, Cisco, CCNA, portfolio, Gabriel Vidal Badia, escalada\" />\n",
+      "og_tipo": "profile",
+      "og_titulo": "Gabriel Vidal Badia · Desarrollador",
+      "og_descripcion": "Estudiante de 1º DAM. Técnico Superior en Sistemas de Telecomunicación, CFGM SMR y certificaciones Cisco.",
+      "pie_propio": true,
+      "scripts_extra": "  <script src=\"carrusel.js\" defer></script>\n"
+    },
+    "proyectos.html": {
+      "titulo": "Proyectos · Gabriel Vidal Badia",
+      "descripcion": "Proyectos de Gabriel Vidal Badia contados como problema, solución y resultado: este portfolio, mochila (CLI para la terminal), Vía al Cielo 3D, Faktovoz y apps con IA.",
+      "og_titulo": "Proyectos · Gabriel Vidal Badia",
+      "og_descripcion": "Proyectos contados como problema, solución y resultado: portfolio, mochila (CLI), Vía al Cielo 3D, Faktovoz y apps con IA."
+    },
+    "juego.html": {
+      "titulo": "Vía al Cielo · Laboratorio de pruebas · Gabriel Vidal Badia",
+      "descripcion": "Vía al Cielo: juego de plataformas de escalada vertical creado por Gabriel Vidal Badia con Canvas 2D, sin librerías.",
+      "og_titulo": "Vía al Cielo · Juego de escalada de Gabriel Vidal Badia",
+      "og_descripcion": "Juego de plataformas de escalada vertical hecho con Canvas 2D y sin librerías: 17 pantallas, joystick táctil y ranking global.",
+      "nota_pie": "        <p class=\"footer-juego\"><small>Juego \"Vía al Cielo\" creado por Gabriel Vidal Badia · v:73.0</small></p>\n",
+      "scripts_extra": "  <script src=\"juego-escalada.js\" defer></script>\n"
+    },
+    "presentacion.html": {
+      "titulo": "Presentación · Gabriel Vidal Badia",
+      "descripcion": "Presentación de Gabriel Vidal Badia · Portfolio personal.",
+      "robots": "noindex, follow",
+      "barra": false,
+      "og_titulo": "Presentación · Gabriel Vidal Badia",
+      "og_descripcion": "Presentación de Gabriel Vidal Badia · Portfolio personal."
+    },
+    "noticias.html": {
+      "titulo": "Noticias IA · Gabriel Vidal Badia",
+      "descripcion": "Noticias de inteligencia artificial de los últimos días, agrupadas por tema y seleccionadas por Gabriel Vidal Badia.",
+      "og_titulo": "Noticias IA · Gabriel Vidal Badia",
+      "og_descripcion": "Noticias de inteligencia artificial de los últimos días, agrupadas por tema.",
+      "scripts_extra": "  <script src=\"noticias.js\" defer></script>\n"
+    },
+    "contacto.html": {
+      "titulo": "Contacto · Gabriel Vidal Badia",
+      "descripcion": "Contacta con Gabriel Vidal Badia, estudiante de 1º DAM en el IES Simarro. Disponible para prácticas, colaboraciones y oportunidades como programador.",
+      "og_titulo": "Contacto · Gabriel Vidal Badia",
+      "og_descripcion": "Contacta con Gabriel Vidal Badia, estudiante de 1º DAM en el IES Simarro. Disponible para prácticas, colaboraciones y oportunidades como programador."
+    }
+  }
+}

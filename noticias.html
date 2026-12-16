@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es" translate="no" data-theme="light" data-skin="topo">
 <head>
+  <!-- plantilla:cabeza · generado desde plantillas/cabeza.html con herramientas/plantillas.mjs: no editar aquí -->
   <meta charset="UTF-8" />
   <meta name="google" content="notranslate" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -35,26 +36,35 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
 
   <title>Noticias IA · Gabriel Vidal Badia</title>
-  <meta name="description" content="Noticias de inteligencia artificial seleccionadas por Gabriel Vidal Badia." />
+  <meta name="description" content="Noticias de inteligencia artificial de los últimos días, agrupadas por tema y seleccionadas por Gabriel Vidal Badia." />
   <meta name="author" content="Gabriel Vidal Badia" />
   <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://gabi37smx.github.io/mi-web/noticias.html" />
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Gabriel Vidal Badia" />
   <meta property="og:title" content="Noticias IA · Gabriel Vidal Badia" />
-  <meta property="og:description" content="Noticias de inteligencia artificial seleccionadas por Gabriel Vidal Badia." />
+  <meta property="og:description" content="Noticias de inteligencia artificial de los últimos días, agrupadas por tema." />
   <meta property="og:url" content="https://gabi37smx.github.io/mi-web/noticias.html" />
   <meta property="og:locale" content="es_ES" />
-  <meta property="og:image" content="https://gabi37smx.github.io/mi-web/image/gabriel.webp" />
-  <meta property="og:image:alt" content="Gabriel Vidal Badia, desarrollador en formación" />
+  <meta property="og:locale:alternate" content="ca_ES" />
+  <meta property="og:locale:alternate" content="en_GB" />
+  <meta property="og:image" content="https://gabi37smx.github.io/mi-web/image/og-portada.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Gabriel Vidal Badia · Desarrollador en formación · 1º DAM. Logo propio sobre una vía de escalada." />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Noticias IA · Gabriel Vidal Badia" />
-  <meta name="twitter:description" content="Noticias de inteligencia artificial seleccionadas por Gabriel Vidal Badia." />
-  <meta name="twitter:image" content="https://gabi37smx.github.io/mi-web/image/gabriel.webp" />
+  <meta name="twitter:description" content="Noticias de inteligencia artificial de los últimos días, agrupadas por tema." />
+  <meta name="twitter:image" content="https://gabi37smx.github.io/mi-web/image/og-portada.png" />
+  <meta name="twitter:image:alt" content="Gabriel Vidal Badia · Desarrollador en formación · 1º DAM. Logo propio sobre una vía de escalada." />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <!-- Fuentes propias (fonts/, ADR 14): se precargan las dos que se ven nada más abrir la página,
+       para que lleguen antes del primer pintado y el texto no cambie de tamaño después -->
+  <link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <!-- CSS en orden de cascada (ver ADR 10) -->
   <link rel="stylesheet" href="css/00-base.css" />
   <link rel="stylesheet" href="css/10-certificaciones.css" />
   <link rel="stylesheet" href="css/20-contacto.css" />
@@ -72,9 +82,11 @@
   <link rel="stylesheet" href="css/70-movil.css" />
   <link rel="stylesheet" href="css/80-portada.css" />
   <link rel="stylesheet" href="css/81-carrusel.css" />
+  <!-- /plantilla:cabeza -->
 </head>
 <body>
 
+  <!-- plantilla:barra · generado desde plantillas/barra.html con herramientas/plantillas.mjs: no editar aquí -->
   <aside class="climb-rail" aria-label="Progreso de la vía">
     <svg class="climb-rope" viewBox="0 0 24 100" preserveAspectRatio="none" aria-hidden="true">
       <path d="M12 0 C 12 20, 6 30, 12 50 C 18 70, 12 80, 12 100"
@@ -93,15 +105,17 @@
 
     <ul class="climb-holds">
       <li><a href="index.html#sobre-mi" class="climb-hold" data-section="sobre-mi" aria-label="Ir a Sobre mí"><span class="climb-hold__label">Sobre mí</span></a></li>
-      <li><a href="index.html#hecho"    class="climb-hold" data-section="hecho"    aria-label="Ir a Experiencia"><span class="climb-hold__label">Experiencia</span></a></li>
+      <li><a href="index.html#hecho" class="climb-hold" data-section="hecho" aria-label="Ir a Experiencia"><span class="climb-hold__label">Experiencia</span></a></li>
       <li><a href="proyectos.html" class="climb-hold" data-section="proyectos" aria-label="Ir a Proyectos"><span class="climb-hold__label">Proyectos</span></a></li>
-      <li><a href="index.html#certs"    class="climb-hold" data-section="certs"    aria-label="Ir a Certificaciones"><span class="climb-hold__label">Certificaciones</span></a></li>
-      <li><a href="index.html#gusta"    class="climb-hold" data-section="gusta"    aria-label="Ir a Me gusta"><span class="climb-hold__label">Me gusta</span></a></li>
+      <li><a href="index.html#certs" class="climb-hold" data-section="certs" aria-label="Ir a Certificaciones"><span class="climb-hold__label">Certificaciones</span></a></li>
+      <li><a href="index.html#gusta" class="climb-hold" data-section="gusta" aria-label="Ir a Me gusta"><span class="climb-hold__label">Me gusta</span></a></li>
       <li><a href="juego.html" class="climb-hold" data-section="juego" aria-label="Ir a Juego"><span class="climb-hold__label">Juego</span></a></li>
-      <li><a href="contacto.html"       class="climb-hold" data-section="contacto" aria-label="Contacto"><span class="climb-hold__label">Contacto</span></a></li>
+      <li><a href="contacto.html" class="climb-hold" data-section="contacto" aria-label="Ir a Contacto"><span class="climb-hold__label">Contacto</span></a></li>
     </ul>
   </aside>
+  <!-- /plantilla:barra -->
 
+  <!-- plantilla:cabecera · generado desde plantillas/cabecera.html con herramientas/plantillas.mjs: no editar aquí -->
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
   <header class="site-header" id="inicio">
@@ -112,7 +126,7 @@
       </a>
 
       <nav class="main-nav" aria-label="Navegación principal">
-        <ul class="nav-list">
+        <ul class="nav-list" id="nav-list">
           <li><a href="index.html#sobre-mi" class="nav-link">Sobre mí</a></li>
           <li><a href="index.html#hecho" class="nav-link">Experiencia</a></li>
           <li><a href="proyectos.html" class="nav-link">Proyectos</a></li>
@@ -168,6 +182,7 @@
       </div>
     </div>
   </header>
+  <!-- /plantilla:cabecera -->
 
   <main id="contenido">
 
@@ -189,7 +204,9 @@
     <section class="section">
       <div class="container">
         <div id="news-widget" class="news-container">
-          <!-- El JS rellena esto -->
+          <!-- noticias.js sustituye este aviso por las noticias; está ya en el HTML para que el hueco
+               exista desde el primer pintado y nada salte al llegar (ADR 14) -->
+          <p class="news-loading">Cargando noticias...</p>
         </div>
       </div>
     </section>
@@ -206,15 +223,21 @@
     </section>
   </main>
 
+  <!-- plantilla:pie · generado desde plantillas/pie.html con herramientas/plantillas.mjs: no editar aquí -->
   <footer class="site-footer">
     <div class="container footer-bottom">
-      <p><small>© <span id="year"></span> Gabriel Vidal Badia · Web personal con HTML, CSS y JS puros.</small></p>
+      <div class="footer-bottom__left">
+        <p><small>© <span id="year"></span> Gabriel Vidal Badia · Web personal con HTML, CSS y JS puros.</small></p>
+      </div>
       <button id="toTop" class="to-top" aria-label="Volver arriba">↑</button>
     </div>
   </footer>
+  <!-- /plantilla:pie -->
 
-  <script src="language.js"></script>
-  <script src="script.js"></script>
+  <!-- plantilla:scripts · generado desde plantillas/scripts.html con herramientas/plantillas.mjs: no editar aquí -->
+  <!-- Scripts comunes, todos con defer: se ejecutan en este orden cuando el HTML ya está leído -->
+  <script src="language.js" defer></script>
+  <script src="script.js" defer></script>
   <script src="skin-picker.js" defer></script>
   <script src="matrix-effects.js" defer></script>
   <script src="omarchy-effects.js" defer></script>
@@ -222,5 +245,6 @@
   <script src="escalador.js" defer></script>
   <script src="chatbot.js" defer></script>
   <script src="noticias.js" defer></script>
+  <!-- /plantilla:scripts -->
 </body>
 </html>

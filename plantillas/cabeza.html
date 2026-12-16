@@ -1,0 +1,80 @@
+  <meta charset="UTF-8" />
+  <meta name="google" content="notranslate" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f2ede3" id="metaTheme" />
+
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        if (!t) t = "light";
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <script>
+    /* Skin (estilo visual): se aplica antes de pintar para evitar parpadeos, igual que el tema claro/oscuro */
+    (function () {
+      var d = document.documentElement, s = "topo";
+      try { var v = localStorage.getItem("skin"); if (v === "omarchy" || v === "minecraft" || v === "matrix") s = v; } catch (e) {}
+      d.setAttribute("data-skin", s);
+      try { var ot = localStorage.getItem("omarchy-theme"); if (ot && /^[a-z-]+$/.test(ot)) d.setAttribute("data-omarchy-theme", ot); } catch (e) {}
+      var f = { minecraft: "family=Press+Start+2P&family=VT323" }[s];
+      if (f) {
+        var l = document.createElement("link");
+        l.rel = "stylesheet";
+        l.href = "https://fonts.googleapis.com/css2?" + f + "&display=swap";
+        document.head.appendChild(l);
+      }
+    })();
+  </script>
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+  <title>{{titulo}}</title>
+  <meta name="description" content="{{descripcion}}" />
+{{{meta_extra}}}  <meta name="author" content="{{autor}}" />
+  <meta name="robots" content="{{robots}}" />
+  <link rel="canonical" href="{{url}}" />
+
+  <meta property="og:type" content="{{og_tipo}}" />
+  <meta property="og:site_name" content="{{autor}}" />
+  <meta property="og:title" content="{{og_titulo}}" />
+  <meta property="og:description" content="{{og_descripcion}}" />
+  <meta property="og:url" content="{{url}}" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:locale:alternate" content="ca_ES" />
+  <meta property="og:locale:alternate" content="en_GB" />
+  <meta property="og:image" content="{{sitio_url}}{{og_imagen}}" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="{{og_imagen_alt}}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{{og_titulo}}" />
+  <meta name="twitter:description" content="{{og_descripcion}}" />
+  <meta name="twitter:image" content="{{sitio_url}}{{og_imagen}}" />
+  <meta name="twitter:image:alt" content="{{og_imagen_alt}}" />
+
+  <!-- Fuentes propias (fonts/, ADR 14): se precargan las dos que se ven nada más abrir la página,
+       para que lleguen antes del primer pintado y el texto no cambie de tamaño después -->
+  <link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <!-- CSS en orden de cascada (ver ADR 10) -->
+  <link rel="stylesheet" href="css/00-base.css" />
+  <link rel="stylesheet" href="css/10-certificaciones.css" />
+  <link rel="stylesheet" href="css/20-contacto.css" />
+  <link rel="stylesheet" href="css/25-responsive.css" />
+  <link rel="stylesheet" href="css/30-proyectos.css" />
+  <link rel="stylesheet" href="css/35-qr-footer.css" />
+  <link rel="stylesheet" href="css/40-noticias.css" />
+  <link rel="stylesheet" href="css/50-identidad.css" />
+  <link rel="stylesheet" href="css/60-skin-picker.css" />
+  <link rel="stylesheet" href="css/61-skin-omarchy-casos.css" />
+  <link rel="stylesheet" href="css/62-skin-minecraft.css" />
+  <link rel="stylesheet" href="css/63-skin-matrix.css" />
+  <link rel="stylesheet" href="css/64-skin-omarchy.css" />
+  <link rel="stylesheet" href="css/65-skins-personalidad.css" />
+  <link rel="stylesheet" href="css/70-movil.css" />
+  <link rel="stylesheet" href="css/80-portada.css" />
+  <link rel="stylesheet" href="css/81-carrusel.css" />

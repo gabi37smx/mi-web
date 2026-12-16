@@ -57,6 +57,17 @@
   color: var(--muted);
 }
 
+/* Mientras llegan las noticias, el aviso de carga ocupa más o menos lo que ocuparán los temas:
+   así la franja de abajo no salta cuando aparecen (antes CLS 0,37 en móvil).
+   El aviso de error o de «sin noticias» ocupa lo mismo, para que tampoco salte si fallan. */
+.news-loading,
+.news-empty {
+  min-height: 22rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 .news-loading,
 .news-empty {
   font-size: .9rem;
