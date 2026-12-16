@@ -267,16 +267,20 @@ Lighthouse 13.8 desde la línea de órdenes, una página detrás de otra y con e
 
 Antes de esta revisión, Lighthouse medía saltos de diseño (CLS) de hasta 0,41 en Noticias, 0,27 en el Juego y 0,19 en Contacto (ADR 14). Lighthouse simula y sus números cambian entre ejecuciones: el 15 de diciembre, con el ordenador ocupado y sin `content-visibility`, la Portada dio entre 74 y 87 en móvil y el Juego entre 65 y 81.
 
-### Mediciones anteriores (solo portada, en producción)
+### Portada en producción (gabi37smx.github.io/mi-web/)
 
-Capturas en la carpeta [`docs/`](docs/).
+Lighthouse desde las DevTools de Chrome, en una ventana de incógnito. Capturas anteriores en la carpeta [`docs/`](docs/).
 
 | Fecha | Dispositivo simulado en el informe | Rendimiento | Accesibilidad | Prácticas | SEO |
 | --- | --- | --- | --- | --- | --- |
+| 16 dic 2026 | Móvil (iPhone 16 Pro emulado) | **98** | **100** | **100** | **100** |
+| 16 dic 2026 | Móvil (vista adaptable de DevTools) | **97** | **100** | **100** | **100** |
 | 27 oct 2026 | Móvil (iPhone emulado 375×667, ventana de incógnito) | 98 | 97 | 100 | 100 |
 | 18 oct 2026 | Móvil (Moto G Power emulado, 4G lenta) | 96 | 97 | 100 | 100 |
 | 18 oct 2026 | Móvil (Samsung Galaxy A55 emulado) | 98 | 97 | 100 | 100 |
 | 18 oct 2026 | Escritorio (Surface Pro 10 emulado) | 97 | 97 | 100 | 100 |
+
+El 16 de diciembre, con el iPhone 16 Pro: First Contentful Paint 1,2 s, Largest Contentful Paint 2,3 s, Total Blocking Time 40 ms, CLS 0 y Speed Index 1,7 s. Lo que Lighthouse aún sugiere es caché (GitHub Pages la fija en 10 minutos y no se puede cambiar) y ahorros de 3 a 21 KiB en imágenes, CSS y JS.
 
 **Mejoras aplicadas:**
 - Bucle del juego solo cuando es visible (`IntersectionObserver`).
