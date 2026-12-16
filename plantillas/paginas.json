@@ -31,7 +31,7 @@
       "titulo": "Vía al Cielo · Laboratorio de pruebas · Gabriel Vidal Badia",
       "descripcion": "Vía al Cielo: juego de plataformas de escalada vertical creado por Gabriel Vidal Badia con Canvas 2D, sin librerías.",
       "og_titulo": "Vía al Cielo · Juego de escalada de Gabriel Vidal Badia",
-      "og_descripcion": "Juego de plataformas de escalada vertical hecho con Canvas 2D y sin librerías: 17 pantallas, joystick táctil y ranking global.",
+      "og_descripcion": "Juego de plataformas de escalada vertical hecho con Canvas 2D y sin librerías: 26 pantallas, modo infinito, joystick táctil y ranking global.",
       "nota_pie": "        <p class=\"footer-juego\"><small>Juego \"Vía al Cielo\" creado por Gabriel Vidal Badia · v:73.0</small></p>\n",
       "scripts_extra": "  <script src=\"juego-escalada.js\" defer></script>\n"
     },

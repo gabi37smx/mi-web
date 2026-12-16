@@ -1,8 +1,9 @@
 /* ============================================================================
    juego-escalada.js · Juego de plataformas del escalador
    ----------------------------------------------------------------------------
-   · v73.0 — Fase 8.8 completada: Sídney, Marrakech y Machu Picchu
-   · 17 pantallas: 2 cueva + 2 grieta + 1 aire + 12 ciudades
+   · v77.0 — Antártida, Alemania y mini-jefes en el modo infinito
+   · 26 pantallas: 2 cueva + 2 grieta + 1 aire + 21 lugares del mundo; desde la 27,
+     pantallas al azar con un mini-jefe (modo infinito)
    · Fondos: una sola imagen vertical por ciudad (fondo-{ciudad}.webp)
    · Teclas: no se interceptan si el foco está en un input/textarea/select
    · Rendimiento: el bucle solo corre cuando #juego está en viewport
